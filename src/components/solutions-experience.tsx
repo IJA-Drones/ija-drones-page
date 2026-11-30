@@ -23,8 +23,8 @@ export function SolutionsExperience() {
     <div className="solutions-experience" data-reveal>
       <div className="solutions-experience__header">
         <div>
-          <span>Operação em movimento</span>
-          <h3>Veja a tecnologia trabalhando no campo.</h3>
+          <span>Visualização 3D</span>
+          <h3>Explore o modelo de uma área.</h3>
         </div>
       </div>
 
@@ -33,8 +33,8 @@ export function SolutionsExperience() {
           {/* TOPO DO PAINEL COM STATUS E BOTÃO PAUSA/PLAY */}
           <div className="mapping-panel__top">
             <div>
-              <span>Projeto 024</span>
-              <strong>Fazenda Horizonte</strong>
+              <span>Modelo demonstrativo</span>
+              <strong>Mapeamento do terreno</strong>
             </div>
 
             <div className="mapping-controls">
@@ -43,9 +43,8 @@ export function SolutionsExperience() {
                 className="mapping-play-btn" 
                 onClick={toggleAnimation}
               >
-                {isPlaying ? "⏸ Pausar Animação" : "▶ Iniciar Animação"}
+                {isPlaying ? "Pausar animação" : "Iniciar animação"}
               </button>
-              <span className="mapping-status"><i /> Processado</span>
             </div>
           </div>
 
@@ -71,7 +70,7 @@ export function SolutionsExperience() {
 
           </div>
 
-          <p className="mapping-caption">Arraste com o mouse para girar ou use o scroll para aplicar zoom.</p>
+          <p className="mapping-caption">Modelo demonstrativo de mapeamento. Arraste para girar; use o scroll ou o gesto de pinça para ampliar.</p>
         </div>
       </div>
     </div>

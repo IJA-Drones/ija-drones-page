@@ -1,4 +1,3 @@
-import { Icon } from "@/components/icon";
 import { site } from "@/content/site";
 
 export function SoftwareRegistration() {
@@ -16,19 +15,15 @@ export function SoftwareRegistration() {
       aria-labelledby="software-registration-title"
     >
       <div className="software-registration__card" data-reveal>
-        <div className="software-registration__icon" aria-hidden="true">
-          <Icon name="report" />
-        </div>
-
         <div className="software-registration__copy">
           <span className="kicker">Registro de software</span>
-          <h3 id="software-registration-title">
-            Tecnologia própria.<br />Registrada no INPI.
-          </h3>
+          <h2 id="software-registration-title">
+            IJA System registrado no INPI.
+          </h2>
           <p>
             O {registration.name} é um programa de computador registrado no
-            Instituto Nacional da Propriedade Industrial, parte da tecnologia
-            desenvolvida pela IJA para a gestão de operações.
+            Instituto Nacional da Propriedade Industrial. Acesse o certificado
+            ou consulte o registro na base do instituto.
           </p>
 
           {(registration.certificateUrl || registration.consultationUrl) && (
@@ -41,7 +36,6 @@ export function SoftwareRegistration() {
                   rel="noopener noreferrer"
                 >
                   Ver certificado (PDF)
-                  <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               )}
@@ -53,7 +47,6 @@ export function SoftwareRegistration() {
                   rel="noopener noreferrer"
                 >
                   Consultar no INPI
-                  <span aria-hidden="true">↗</span>
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               )}
@@ -67,14 +60,6 @@ export function SoftwareRegistration() {
         </div>
 
         <dl className="software-registration__details">
-          <div>
-            <dt>Programa</dt>
-            <dd className="software-registration__name">{registration.name}</dd>
-          </div>
-          <div>
-            <dt>Modalidade do registro</dt>
-            <dd>Programa de computador</dd>
-          </div>
           {registration.number && (
             <div><dt>Número do registro</dt><dd>{registration.number}</dd></div>
           )}

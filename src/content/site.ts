@@ -1,3 +1,13 @@
+export type AwardPhoto = {
+  kind: "event" | "plaque";
+  src: string;
+  alt: string;
+  title: string;
+  credit: { label: string; url: string } | null;
+  width: number;
+  height: number;
+};
+
 export const site = {
   name: "IJA Drones",
   email: "suporte@ijadrones.com.br",
@@ -18,10 +28,9 @@ export const site = {
     ].join("\r\n"),
   },
   navigation: [
-    { label: "Visão", href: "#visao" },
     { label: "Soluções", href: "#solucoes" },
-    { label: "Plataforma", href: "#plataforma" },
-    { label: "Método", href: "#como-funciona" },
+    { label: "IJA System", href: "#plataforma" },
+    { label: "Na prática", href: "#como-funciona" },
     { label: "Contato", href: "#contato" },
   ],
   softwareRegistration: {
@@ -45,12 +54,16 @@ export const site = {
     placement: "3º lugar",
     recognition: "Soluções Mais Admiradas",
     recognitionDescription: "Iniciativas que Geram um Impacto Real",
-    // Colocação e categoria conferidas na placa; software e aplicação confirmados pela IJA.
+    // Colocação, categoria e software confirmados na publicação oficial da ABES.
     description:
-      "Reconhecido pela ABES por sua aplicação na gestão das operações de combate à dengue em São Paulo.",
+      "Reconhecido pela gestão de ações de saúde pública no combate à dengue e a outras arboviroses.",
     awardUrl: "https://abes.org.br/premiobrasilpaisdigital/",
-    // Preencher com a notícia sobre a IJA quando ela for publicada pela ABES.
-    officialPublication: null as {
+    officialPublication: {
+      title:
+        "Prêmio Brasil, País Digital 2026 reconhece profissionais e soluções de IA que impulsionam a transformação sociodigital no Brasil",
+      url: "https://abes.org.br/premio-brasil-pais-digital-2026-reconhece-profissionais-e-solucoes-de-ia-que-impulsionam-a-transformacao-sociodigital-no-brasil/",
+      publishedAt: "2026-11-10",
+    } as {
       title: string;
       url: string;
       publishedAt?: string; // ISO 8601: AAAA-MM-DD.
@@ -60,14 +73,27 @@ export const site = {
     certificateUrl: null as string | null,
     photos: [
       {
+        kind: "plaque",
         src: "/images/abes-2026/placa-saude-tratada.png",
         alt: "Placa do Prêmio Brasil, país digital, concedida à IJA Drones Brasil pelo 3º lugar em Saúde, com a identificação da ABES.",
-        title: "O reconhecimento do IJA System.",
-        caption: "3º lugar em Saúde · Prêmio Brasil, País Digital 2026.",
+        title: "Placa do prêmio",
+        credit: null,
         width: 1086,
         height: 1448,
       },
-    ],
+      {
+        kind: "event",
+        src: "/images/abes-2026/entrega-premio-ija-system-abes-2026.jpg",
+        alt: "Representantes da IJA e da ABES posam no palco com a placa de terceiro lugar, diante do painel da categoria Saúde.",
+        title: "Entrega do prêmio",
+        credit: {
+          label: "Fonte: ABES",
+          url: "https://abes.org.br/wp-content/uploads/2026/11/PREMIO-BRASIL-PAIS-DIGITAL-SAUDE-IJA-DRONES-BRASIL-3-LUGAR-1024x683.jpg",
+        },
+        width: 1024,
+        height: 683,
+      },
+    ] as readonly AwardPhoto[],
   },
   highlights: [
     {

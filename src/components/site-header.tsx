@@ -1,15 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Image from "next/image";
 
 import { Icon } from "@/components/icon";
 import { site } from "@/content/site";
 
+function HeaderInstagramLink({ mobileOnly = false }: { mobileOnly?: boolean }) {
+  if (!site.instagram) return null;
+
+  return (
+    <a
+      className={`header-instagram${mobileOnly ? " header-instagram--mobile" : ""}`}
+      href={site.instagram.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Instagram da IJA Drones (${site.instagram.handle}), abre em nova aba`}
+      title={`Instagram · ${site.instagram.handle}`}
+    >
+      <Icon name="instagram" />
+      <span className="header-instagram__label">Instagram</span>
+    </a>
+  );
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [siteTheme, setSiteTheme] = useState<"light" | "dark">("light");
   const isDark = siteTheme === "dark";
+  const themeMaskId = useId();
 
   useEffect(() => {
     const storedTheme = window.localStorage?.getItem("ija-site-theme");
@@ -50,21 +69,14 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
+          <HeaderInstagramLink />
         </nav>
 
         <div className="header-actions">
-          {site.instagram && (
-            <a
-              className="header-instagram"
-              href={site.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram da IJA Drones (${site.instagram.handle}), abre em nova aba`}
-              title={`Instagram · ${site.instagram.handle}`}
-            >
-              <Icon name="instagram" />
-            </a>
-          )}
+          <HeaderInstagramLink mobileOnly />
+          <a className="header-cta" href="#contato">
+            Planejar operação
+          </a>
           <button
             className="site-theme-toggle"
             type="button"
@@ -73,13 +85,17 @@ export function SiteHeader() {
             title={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
             onClick={toggleSiteTheme}
           >
-            <span aria-hidden="true">{isDark ? "☀" : "☾"}</span>
+            <svg className="site-theme-toggle__symbol" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <mask id={themeMaskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                <rect width="24" height="24" fill="white" />
+                <circle className="site-theme-toggle__cutout" cx="24" cy="0" r="6" fill="black" />
+              </mask>
+              <circle className="site-theme-toggle__orb" cx="12" cy="12" r="6" mask={`url(#${themeMaskId})`} />
+              <g className="site-theme-toggle__rays">
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+              </g>
+            </svg>
           </button>
-
-          <a className="header-cta" href="#contato">
-            Planejar operação
-            <span aria-hidden="true">↗</span>
-          </a>
 
           <button
             className="menu-button"

@@ -1,11 +1,10 @@
-import Image from "next/image";
+import { AwardCarousel } from "@/components/award-carousel";
 
 import { site } from "@/content/site";
 
 export function AwardRecognition() {
   const award = site.abesAward;
   const publication = award.officialPublication;
-  const hasSinglePhoto = award.photos.length === 1;
   const publishedAtLabel = publication?.publishedAt
     ? new Intl.DateTimeFormat("pt-BR", {
         dateStyle: "long",
@@ -27,9 +26,7 @@ export function AwardRecognition() {
           </span>
         </div>
 
-        <div
-          className={"award-recognition__body" + (hasSinglePhoto ? " award-recognition__body--single" : "")}
-        >
+        <div className="award-recognition__body">
           <div className="award-recognition__grid">
             <div className="award-recognition__copy">
               <p className="award-recognition__prize">{award.name}</p>
@@ -59,7 +56,6 @@ export function AwardRecognition() {
                       </time>
                     )}
                   </div>
-                  <h3>{publication.title}</h3>
                   {publication.summary && <p>{publication.summary}</p>}
                 </div>
               )}
@@ -67,13 +63,13 @@ export function AwardRecognition() {
               <div className="award-recognition__actions">
                 {publication && (
                   <a
-                    className="button award-recognition__link"
+                    className="button award-recognition__primary"
                     href={publication.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    title={publication.title}
                   >
-                    Ler publicação da ABES
-                    <span aria-hidden="true">↗</span>
+                    Ler notícia no site da ABES
                     <span className="sr-only"> (abre em nova aba)</span>
                   </a>
                 )}
@@ -85,57 +81,25 @@ export function AwardRecognition() {
                     rel="noopener noreferrer"
                   >
                     Ver certificado (PDF)
-                    <span aria-hidden="true">↗</span>
                     <span className="sr-only"> (abre em nova aba)</span>
                   </a>
                 )}
-                <a
-                  className="button award-recognition__link"
-                  href={award.awardUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Conhecer a premiação
-                  <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> (abre em nova aba)</span>
-                </a>
+                {!publication && (
+                  <a
+                    className="button award-recognition__link"
+                    href={award.awardUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Conhecer a premiação
+                    <span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
 
-          <div className="award-recognition__gallery">
-            {award.photos.map((photo, index) => (
-              <figure className="award-recognition__photo" key={photo.src}>
-                <a
-                  className="award-recognition__photo-link"
-                  href={photo.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    sizes={hasSinglePhoto
-                      ? "(max-width: 512px) calc(100vw - 2rem), (max-width: 820px) 480px, (max-width: 1100px) 40vw, 480px"
-                      : "(max-width: 612px) calc(100vw - 2rem), (max-width: 820px) 580px, (max-width: 1344px) calc((100vw - 6rem) / 2), 624px"}
-                  />
-                  <span className="sr-only"> (ampliar imagem em nova aba)</span>
-                </a>
-                <figcaption>
-                  <span className="award-recognition__photo-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <strong>{photo.title}</strong>
-                    <p>{photo.caption}</p>
-                  </div>
-                  <span className="award-recognition__photo-expand" aria-hidden="true">↗</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <AwardCarousel photos={award.photos} />
         </div>
       </div>
     </section>

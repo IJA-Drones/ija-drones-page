@@ -43,25 +43,30 @@ O bloco `#reconhecimento-abes` é uma seção independente entre Tecnologia
 brasileira e a notícia de Itajubá. Usa os dados de
 `site.abesAward` em `src/content/site.ts`. A placa enviada pela IJA comprova o
 **3º lugar na categoria Saúde**, em “Soluções Mais Admiradas: Iniciativas que
-Geram um Impacto Real”. A IJA confirmou que a solução premiada é o software
-IJA System, aplicado à gestão das operações de combate à dengue em São Paulo.
+Geram um Impacto Real”. A notícia oficial da ABES, publicada em 10/11/2026,
+confirma o IJA System em terceiro lugar em Saúde e o descreve como plataforma
+de gestão de ações de saúde pública com foco na dengue e em outras arboviroses.
 O software aparece como protagonista da seção, com texto breve sobre o
-reconhecimento e a aplicação em São Paulo, sem repetir as funções apresentadas
+reconhecimento e a aplicação em saúde pública, sem repetir as funções apresentadas
 na seção do sistema e sem botão para conhecê-lo. A página geral da premiação
 fornece contexto.
 
-Quando a ABES publicar a notícia sobre a IJA, preencha `officialPublication` com
-`title`, `url` e, se disponíveis, `publishedAt` (AAAA-MM-DD) e `summary` fiel à
-matéria. Isso exibe a fonte e habilita o botão “Ler publicação da ABES”.
-Somente a foto tratada da placa está habilitada em `photos`, com caminho local
-em `public/images/abes-2026/`, descrição, legenda e dimensões. Com uma foto, a
-seção exibe o texto à esquerda e a placa completa à direita no desktop, e
-empilha os conteúdos no celular. A lista aceita outras fotos e se adapta para
-uma galeria, preservando as imagens inteiras e permitindo abri-las em nova aba.
-A foto do grupo aguarda confirmação antes de ser incluída. Substitua os
-caminhos e as dimensões quando as fotos oficiais estiverem disponíveis. A placa
-fotografada
-não substitui um documento PDF: `certificateUrl` continua vazio até que um
+`officialPublication` contém o título original, o link direto e a data da
+notícia. A seção exibe a fonte, a data e o botão “Ler notícia no site da ABES”,
+que substitui o link genérico da premiação. O título completo fica no atributo
+`title` do link; `summary` é opcional e foi omitido para manter o bloco enxuto.
+`photos` contém a foto oficial da entrega, publicada pela ABES, e a foto
+tratada da placa, com arquivos em `public/images/abes-2026/`. A imagem oficial
+foi preservada sem edição, com crédito e link à fonte. As imagens ficam no
+carrossel ao lado do texto do prêmio no desktop e abaixo dele no celular.
+`AwardCarousel` é um componente cliente isolado, sem dependências adicionais:
+oferece setas, indicadores, teclado e arraste por mouse ou toque. Não há troca
+automática. A placa abre primeiro e tem área ampliada, até 640 px de altura.
+As imagens aparecem inteiras, sem legendas de apresentação, com opção de
+ampliação em nova aba. O crédito da ABES fica junto aos controles da foto
+oficial. A foto anterior do grupo, tratada a partir
+do WhatsApp, continua fora da página. A placa fotografada não substitui um
+documento PDF: `certificateUrl` continua vazio até que um
 certificado seja fornecido. A publicação e o botão de certificado só aparecem
 quando os respectivos dados são preenchidos.
 

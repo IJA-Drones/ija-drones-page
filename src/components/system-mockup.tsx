@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 import { AgendaScreen } from "@/components/system/agenda-screen";
 import { AgroDashboardScreen } from "@/components/system/agro-dashboard-screen";
@@ -44,9 +43,7 @@ export function SystemMockup() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const accent = isAgro ? "#7f9f55" : "#0088e8";
   const accentStrong = isAgro ? "#607d3f" : "#0879b9";
-  const accentLight = isAgro ? "#9aaf78" : "#38bdf8";
 
   // Navegação da Sidebar
   const [activeNav, setActiveNav] = useState("Dashboard");
@@ -75,141 +72,25 @@ export function SystemMockup() {
   };
 
   return (
-    <section 
-      className="platform section" 
-      id="plataforma" 
-      style={{ 
-        position: "relative", 
-        padding: "5rem 0", 
-        overflow: "hidden", 
-        transition: "all 0.5s ease" 
-      }}
-    >
-      {/* CONTAINER DE FUNDO COM TRANSITION INSTANTÂNEA E PRÉ-CARREGAMENTO */}
-        <div style={{ position: "absolute", inset: 0, zIndex: 0, overflow: "hidden", background: "#051318" }}>
-        
-        {/* IMAGEM MODO PREFEITURA / UVIS (Sempre carregada na memória) */}
-        <Image
-            src="/images/cidade-fundo.jpg"
-            alt="Fundo Gestão Prefeitura"
-            fill
-            priority
-            sizes="100vw"
-            style={{ 
-            objectFit: "cover", 
-            opacity: !isAgro ? 0.5 : 0, 
-            filter: "contrast(115%) brightness(90%)",
-            transform: "translateZ(0)",
-            willChange: "opacity",
-            transition: "opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1)" 
-            }}
-        />
-
-        {/* IMAGEM MODO AGRO (Sempre carregada na memória) */}
-        <Image
-            src="/images/agro-fundo.jpg"
-            alt="Fundo Agrícola"
-            fill
-            priority
-            sizes="100vw"
-            style={{ 
-            objectFit: "cover", 
-            opacity: isAgro ? 0.5 : 0, 
-            filter: "contrast(115%) brightness(90%)",
-            transform: "translateZ(0)",
-            willChange: "opacity",
-            transition: "opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1)" 
-            }}
-        />
-        
-        {/* CAMADA DE COR UNIFICADA DA MARCA */}
-        <div 
-            style={{ 
-            position: "absolute", 
-            inset: 0, 
-            background: isAgro
-              ? "linear-gradient(135deg, rgba(16, 35, 30, 0.72) 0%, rgba(25, 52, 43, 0.58) 100%)"
-              : "linear-gradient(135deg, rgba(7, 38, 57, 0.72) 0%, rgba(8, 59, 91, 0.58) 100%)",
-            mixBlendMode: "normal",
-            transform: "translateZ(0)",
-            willChange: "background",
-            transition: "background 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
-            }} 
-        />
-
-        {/* VINHETA DE CONTRASTE */}
-        <div 
-            style={{ 
-            position: "absolute", 
-            inset: 0, 
-            background: "radial-gradient(circle at center, transparent 40%, rgba(4, 14, 20, 0.5) 100%)",
-            pointerEvents: "none"
-            }} 
-        />
+    <section className="platform section" id="plataforma" aria-labelledby="platform-title">
+      <div className="container">
+        <div className="platform-heading" id="tecnologia" data-reveal>
+          <div>
+            <span className="kicker">Software desenvolvido pela IJA</span>
+            <h2 id="platform-title">IJA System</h2>
+            <p className="platform-heading__subtitle">Gestão das operações em campo.</p>
+          </div>
+          <p className="platform-heading__description">Solicitações, equipes, equipamentos e relatórios no mesmo sistema. Veja a demonstração dos módulos para saúde pública e agricultura.</p>
         </div>
 
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-        
-        {/* CABEÇALHO DA SEÇÃO */}
-        <div className="platform-heading" data-reveal style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-          <span 
-            className="system-pill" 
-            style={{ 
-              borderColor: accent,
-              color: accentLight,
-              background: "rgba(255,255,255,0.08)"
-            }}
-          >
-            <i aria-hidden="true" /> {isAgro ? "IJA System Agro" : "IJA System UVIS (Prefeituras)"}
-          </span>
-          <h2 style={{ color: "#ffffff", marginTop: "0.8rem" }}>
-            {isAgro ? (
-              <>Gestão Agrícola de Precisão<br /><span style={{ color: accentLight }}>Cada hectare sob controle</span></>
-            ) : (
-              <>Poder e Controle Operacional<br /><span style={{ color: accentLight }}>Gestão eficiente para prefeituras</span></>
-            )}
-          </h2>
-          <p style={{ color: "rgba(255, 255, 255, 0.8)", maxWidth: "640px", marginInline: "auto" }}>
-            {isAgro
-              ? "Acompanhe seus talhões, relatórios de aplicação aérea, mapas de vegetação e a telemetria em tempo real das suas missões no campo."
-              : "Interface desenvolvida para a rotina do setor público. Gerencie solicitações, agentes, rotas de fiscalização e relatórios operacionais."
-            }
-          </p>
-        </div>
-
-        {/* BOTÃO ALTERNADOR FORA DO MOCKUP */}
-        <div data-reveal style={{ display: "flex", justifyContent: "center", marginBottom: "2.5rem" }}>
-          <div role="group" aria-label="Selecionar segmento" style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            width: "min(100%, 380px)",
-            background: "rgba(255, 255, 255, 0.12)",
-            backdropFilter: "blur(12px)",
-            padding: "5px",
-            borderRadius: "40px",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            gap: "4px"
-          }}>
+        <div className="platform-demo-toolbar" data-reveal>
+          <div className="platform-segments" role="group" aria-label="Selecionar segmento">
             <button
               type="button"
               aria-pressed={!isAgro}
               onClick={() => {
                 setMode("uvis");
                 navigateTo("Dashboard");
-              }}
-              style={{
-                minWidth: 0,
-                minHeight: "44px",
-                padding: "9px 12px",
-                borderRadius: "30px",
-                border: "none",
-                background: !isAgro ? accentStrong : "transparent",
-                color: "#ffffff",
-                fontWeight: "700",
-                fontSize: "0.85rem",
-                cursor: "pointer",
-                transition: "all 0.3s ease",
-                boxShadow: "none"
               }}
             >
               Prefeitura (UVIS)
@@ -222,24 +103,11 @@ export function SystemMockup() {
                 setMode("agro");
                 navigateTo("Dashboard");
               }}
-              style={{
-                minWidth: 0,
-                minHeight: "44px",
-                padding: "9px 12px",
-                borderRadius: "30px",
-                border: "none",
-                background: isAgro ? accentStrong : "transparent",
-                color: "#ffffff",
-                fontWeight: "700",
-                fontSize: "0.85rem",
-                cursor: "pointer",
-                transition: "all 0.3s ease",
-                boxShadow: "none"
-              }}
             >
                 Agro
             </button>
           </div>
+          <p className="platform-demo-note">Demonstração interativa · Dados de exemplo</p>
         </div>
 
         {/* CENTRO DA TELA: MOCKUP INTERATIVO */}
@@ -496,33 +364,13 @@ export function SystemMockup() {
             </div>
           </div>
 
-          <div className="system-online" style={{ color: accentStrong }}>
-            <i style={{ background: accent }} />
-            Sistema online <strong>Operação {isAgro ? "Agrícola" : "UVIS"} sincronizada</strong>
-          </div>
         </div>
+        <p className="platform-demo-caption">
+          {isAgro
+            ? "No módulo Agro, explore os talhões, os clientes e os registros de aplicação."
+            : "No módulo UVIS, explore as solicitações, as equipes e os registros das ações de saúde pública."}
+        </p>
 
-        <div className="platform-cta" data-cta-theme={isAgro ? "agro" : "uvis"} data-reveal>
-          <div className="platform-cta__copy">
-            <span className="platform-cta__eyebrow"><i aria-hidden="true" /> Ecossistema de gestão operacional</span>
-            <p>
-              <strong>Gestão simples.<br />Decisão rápida.</strong>
-              <span>Uma plataforma que conecta equipes, equipamentos e cada etapa da missão em uma única visão.</span>
-            </p>
-          </div>
-
-          <div className="platform-cta__highlights" aria-label="Benefícios da plataforma">
-            <span><i aria-hidden="true">01</i> Operação centralizada</span>
-            <span><i aria-hidden="true">02</i> Dados em tempo real</span>
-          </div>
-
-          <div className="platform-cta__action">
-            <small>Demonstração personalizada para sua operação</small>
-            <a className="button platform-cta__button" href="#contato">
-              Solicitar demonstração <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
       </div>
     </section>
   );
